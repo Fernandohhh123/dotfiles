@@ -1,0 +1,22 @@
+# Importar esquemas de colores externos (opcional)
+# import = ["~/.config/alacritty/themes/dracula.toml"]
+
+[window]
+padding = { x = 2, y = 2 }
+dynamic_title = true
+opacity = 0.2 # Nivel de transparencia
+
+[font]
+#normal = { family = "JetBrainsMono Nerd Font", style = "Regular" }
+size = 8
+
+[cursor]
+style = { shape = "block", blinking = "off" }
+
+[colors.cursor]
+text = "#e4ff00"
+cursor = "#a517c2"
+
+[colors.primary]
+background = "#151515"
+foreground = "#17c2b7"
