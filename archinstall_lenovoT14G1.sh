@@ -9,6 +9,8 @@
 # Ajusta el nombre según tu disco, /dev/sda, NVMe
 DISK="/dev/sda"
 
+
+
 echo "Iniciando particionado en $DISK..."
 
 # 1. Crear tabla de particiones GPT
@@ -79,7 +81,16 @@ echo "--- El disco está particionado, formateado y montado en /mnt ---"
 # networkmanager: Para tener internet al reiniciar
 # nano: Para editar archivos
 echo "--- Instalando el sistema base..."
-pacstrap -K /mnt base linux linux-firmware base-devel networkmanager nano
+pacstrap -K /mnt \
+base \
+linux \
+linux-firmware \
+base-devel \
+networkmanager \
+nano \
+htop \
+less
+
 echo "Listo."
 
 # Generar el archivo de tabla de sistemas de archivos
@@ -89,7 +100,7 @@ genfstab -U /mnt >> /mnt/etc/fstab
 ###############################################################################
 
 # --- Entrando al sistema ---
-echo "Entrando al sistema..."
+echo "Configurando el sistema..."
 arch-chroot /mnt /bin/bash <<EOF
 # Configurar zona horaria (ejemplo México)
 echo "Configurando zona horaria..."
@@ -105,8 +116,11 @@ echo "LANG=es_MX.UTF-8" > /etc/locale.conf
 # Nombre del equipo (Hostname)
 echo "LenovoT14" > /etc/hostname
 
-# Configurar contraseña de Root (Cámbiala después)
-echo "root:root" | chpasswd
+# Configurar contraseña de Root
+echo "root:1234" | chpasswd
+
+# Actualizandoel sistema
+pacman -Syu --noconfirm
 
 # Instalación del Bootloader (GRUB) para UEFI
 echo "Instalando grub..."

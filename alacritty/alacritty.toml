@@ -4,7 +4,7 @@
 [window]
 padding = { x = 2, y = 2 }
 dynamic_title = true
-opacity = 0.2 # Nivel de transparencia
+opacity = 0.3 # Nivel de transparencia
 
 [font]
 #normal = { family = "JetBrainsMono Nerd Font", style = "Regular" }
